@@ -53,12 +53,13 @@ server.registerTool(
   {
     description:
       "Comparable sales near a Singapore postal code for a given floor area: recent similar sales and their median psf. " +
-      "Use it to estimate a fair price for a home.",
+      "Use it to estimate a fair price for a home. New launches sold by developers are left out by default, because their prices raise the median.",
     inputSchema: {
       postal_code: postalCode,
       floor_area_sqm: z.number().positive().max(2000),
       property_type: propertyType.optional().describe("Default: the type sold at this postal code"),
       months: z.number().int().min(1).max(60).optional().describe("Look-back window, default 12"),
+      include_new_sales: z.boolean().optional().describe("true also counts new launches sold by developers. Default false"),
     },
   },
   (args) => call("/v1/valuation/comparable", args),
@@ -67,7 +68,11 @@ server.registerTool(
 server.registerTool(
   "amenities",
   {
-    description: "Nearest MRT exits and primary schools within 1 km and 2 km of a Singapore postal code, with distances in metres.",
+    description:
+      "Nearest MRT exits and primary schools within 1 km and 2 km of a Singapore postal code, with distances in metres. " +
+      "School distances are straight lines from one point at the school. MOE measures from the school's land boundary, " +
+      "so tell the user to check results near 1 km or 2 km in OneMap School Query. " +
+      "phase_2c_two_track_from_2027 is true for schools that give no 1 km priority in Phase 2C from the 2027 P1 exercise.",
     inputSchema: { postal_code: postalCode },
   },
   (args) => call("/v1/enrichment/amenities", args),

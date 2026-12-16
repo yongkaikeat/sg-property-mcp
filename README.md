@@ -13,8 +13,8 @@ The MCP server calls the [SG Property Pulse API](https://rapidapi.com/YongKaiKea
 | Tool | What it returns |
 | :--- | :--- |
 | `search_transactions` | HDB resale (2017 onwards) and private condo, apartment and EC sales (last 5 years). Filter by type, town, district, postal sector, month range and psf. |
-| `comparable_sales` | Recent similar sales near a postal code for a floor area, with their median psf. |
-| `amenities` | Nearest MRT exits and primary schools within 1 km and 2 km of a postal code. |
+| `comparable_sales` | Recent similar sales near a postal code for a floor area, with their median psf. New launches are left out by default. Set `include_new_sales` to count them. |
+| `amenities` | Nearest MRT exits and primary schools within 1 km and 2 km of a postal code. School distances are straight lines from one point at the school, so check results near 1 km or 2 km in OneMap School Query. |
 
 ## Set up
 
